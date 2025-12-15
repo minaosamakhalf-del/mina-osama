@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع الجامعة - موقع تعريفي</title>
+    <style>
+        /* التصميم الأساسي */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* رأس الصفحة */
+        header {
+            background: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-right: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            background-color: white;
+            color: #0d47a1;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-right: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* القسم الرئيسي */
+        .hero {
+            background: linear-gradient(rgba(13, 71, 161, 0.9), rgba(13, 71, 161, 0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #ff9800;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #f57c00;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* أقسام المحتوى */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #0d47a1;
+            font-size: 2.2rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: #ff9800;
+            bottom: -15px;
+            right: 50%;
+            transform: translateX(50%);
+        }
+        
+        /* قسم عن المشروع */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            color: #0d47a1;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .about-image {
+            flex: 1;
+            background-color: #e3f2fd;
+            height: 300px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: #0d47a1;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* قسم أهداف المشروع */
+        .goals {
+            background-color: #e8f4ff;
+        }
+        
+        .goals-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .goal-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .goal-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .goal-icon {
+            background-color: #e3f2fd;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2.5rem;
+            color: #0d47a1;
+        }
+        
+        .goal-card h3 {
+            margin-bottom: 15px;
+            color: #0d47a1;
+        }
+        
+        /* قسم فريق العمل */
+        .team-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .member-img {
+            height: 200px;
+            background-color: #bbdefb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #0d47a1;
+        }
+        
+        .member-info {
+            padding: 20px;
+        }
+        
+        .member-info h3 {
+            color: #0d47a1;
+            margin-bottom: 10px;
+        }
+        
+        .member-role {
+            color: #ff9800;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        /* قسم الاتصال */
+        .contact {
+            background-color: #0d47a1;
+            color: white;
+        }
+        
+        .contact .section-title {
+            color: white;
+        }
+        
+        .contact .section-title:after {
+            background-color: #ff9800;
+        }
+        
+        .contact-info {
+            text-align: center;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .contact-info p {
+            margin-bottom: 15px;
+        }
+        
+        /* تذييل الصفحة */
+        footer {
+            background-color: #0a3a7a;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .copyright {
+            flex: 1;
+            text-align: right;
+        }
+        
+        .footer-links {
+            flex: 1;
+            text-align: left;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #ff9800;
+        }
+        
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .copyright, .footer-links {
+                text-align: center;
+            }
+            
+            .footer-links a {
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">🎓</div>
+                <h1>مشروع الجامعة</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#about">عن المشروع</a></li>
+                    <li><a href="#goals">الأهداف</a></li>
+                    <li><a href="#team">فريق العمل</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>مرحباً بكم في موقع مشروع الجامعة</h2>
+            <p>مشروع أكاديمي مبتكر يهدف إلى تطوير حلول تقنية متقدمة تلبي احتياجات المجتمع الأكاديمي وتواكب التطورات التكنولوجية الحديثة في مجال التعليم العالي.</p>
+            <a href="#about" class="btn">تعرف على المشروع</a>
+        </div>
+    </section>
+
+    <!-- قسم عن المشروع -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">عن المشروع</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>مشروع تطوير نظام إدارة تعلم ذكي</h3>
+                    <p>يهدف هذا المشروع إلى تصميم وتطوير نظام إدارة تعلم ذكي (LMS) متكامل ومتطور يستخدم تقنيات الذكاء الاصطناعي لتقديم تجربة تعليمية مخصصة لكل طالب حسب احتياجاته وقدراته التعليمية.</p>
+                    <p>يستهدف النظام كليات الحاسبات ونظم المعلومات في الجامعات المصرية، ويسعى إلى تحسين جودة العملية التعليمية وزيادة تفاعل الطلاب مع المحتوى التعليمي.</p>
+                    <p>تم البدء في المشروع في يناير 2023 ومن المخطط الانتهاء منه في ديسمبر 2024، بمشاركة فريق من الأساتذة وطلاب الدراسات العليا.</p>
+                    <a href="#contact" class="btn">انضم إلينا</a>
+                </div>
+                <div class="about-image">
+                    📚
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم أهداف المشروع -->
+    <section id="goals" class="goals">
+        <div class="container">
+            <h2 class="section-title">أهداف المشروع</h2>
+            <div class="goals-container">
+                <div class="goal-card">
+                    <div class="goal-icon">🎯</div>
+                    <h3>الهدف الأول</h3>
+                    <p>تطوير نظام تعلم آلي يتكيف مع مستوى كل طالب ويقدم محتوى تعليميًا مخصصًا بناءً على أدائه وتقدمه.</p>
+                </div>
+                <div class="goal-card">
+                    <div class="goal-icon">📊</div>
+                    <h3>الهدف الثاني</h3>
+                    <p>إنشاء لوحة تحكم متقدمة للمدرسين تمكنهم من متابعة أداء الطلاب وتحديد نقاط الضعف والقوة.</p>
+                </div>
+                <div class="goal-card">
+                    <div class="goal-icon">🤖</div>
+                    <h3>الهدف الثالث</h3>
+                    <p>دمج مساعد ذكي قادر على الإجابة على استفسارات الطلاب وتقديم الدعم التعليمي على مدار الساعة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم فريق العمل -->
+    <section id="team">
+        <div class="container">
+            <h2 class="section-title">فريق العمل</h2>
+            <div class="team-container">
+                <div class="team-member">
+                    <div class="member-img">👨‍🏫</div>
+                    <div class="member-info">
+                        <h3>د. أحمد محمد</h3>
+                        <p class="member-role">المشرف الرئيسي</p>
+                        <p>أستاذ الذكاء الاصطناعي بكلية الحاسبات والمعلومات</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-img">👩‍💻</div>
+                    <div class="member-info">
+                        <h3>مريم علي</h3>
+                        <p class="member-role">رئيس فريق التطوير</p>
+                        <p>مينا اسامة</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-img">👨‍🎓</div>
+                    <div class="member-info">
+                        <h3>عمرو السيد</h3>
+                        <p class="member-role">مطور واجهات المستخدم</p>
+                        <p>طالب
+                        </p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-img">👩‍🔬</div>
+                    <div class="member-info">
+                        <h3>سارة محمود</h3>
+                        <p class="member-role">باحثة في تعلم الآلة</p>
+                        <p>طالب دكتوراه في الذكاء الاصطناعي</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الاتصال -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">اتصل بنا</h2>
+            <div class="contact-info">
+                <p>للمزيد من المعلومات عن المشروع أو الانضمام لفريق العمل:</p>
+                <p>📧 البريد الإلكتروني: modern academy@gmail.com</p>
+                <p>📞 الهاتف: 19719</p>
+                <p>📍 العنوان:modern academy.maadi</p>
+                <br>
+                <a href="mailto:university.project@edu.eg" class="btn">إرسال رسالة</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="container footer-content">
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2025 مشروع الجامعة</p>
+            </div>
+            <div class="footer-links">
+                <a href="#home">الرئيسية</a>
+                <a href="#about">عن المشروع</a>
+                <a href="#contact">اتصل بنا</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // كود JavaScript بسيط لتحسين تجربة المستخدم
+        document.addEventListener('DOMContentLoaded', function() {
+            // تنعيم التمرير للروابط الداخلية
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // إضافة تأثير للبطاقات عند التمرير
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // تطبيق التأثير على البطاقات
+            const cards = document.querySelectorAll('.goal-card, .team-member');
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s, transform 0.5s';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
